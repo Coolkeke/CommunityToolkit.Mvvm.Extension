@@ -106,14 +106,9 @@ namespace CommunityToolkit.Mvvm
         /// <summary>
         /// 替换当前日志项，但不改变后退或前进堆栈。
         /// </summary>
-        /// <param name="entry">应成为当前项的日志项。</param>
+        /// <param name="entry">应成为当前项的日志项；可为 <see langword="null"/> 表示回到无当前项状态。</param>
         public void UpdateCurrentEntry(INavigationJournalEntry entry)
         {
-            if (entry == null)
-            {
-                throw new ArgumentNullException(nameof(entry));
-            }
-
             CurrentEntry = entry;
         }
 
